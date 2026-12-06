@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6d28a8">
+  <title>WB VAMP — Minecraft Market</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"> <span class="logo">W</span><span>WB <b>VAMP</b><small>MINECRAFT MARKET</small></span></a>
+  <a class="admin-link" href="/admin.html">Админ-панель</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ МАГАЗИН ДЛЯ MINECRAFT ✦</div>
+    <h1>Твой мир.<br><em>Твои заказы.</em></h1>
+    <p>Напиши, какие предметы тебе нужны в Minecraft, — и отправь заявку владельцу магазина.</p>
+    <a class="primary" href="#order">＋ Заказать товар</a>
+    <div class="pixel-orb orb1"></div><div class="pixel-orb orb2"></div>
+  </section>
+  <section class="order-wrap" id="order">
+    <div class="section-head"><div><span class="eyebrow">НОВАЯ ЗАЯВКА</span><h2>Что ищем?</h2></div><span class="tag">⛏ Minecraft</span></div>
+    <form id="orderForm">
+      <label>Твой ник в Minecraft<input name="nickname" maxlength="32" required placeholder="Например, Steve123"></label>
+      <label>Какой товар хочешь заказать?<textarea name="item" maxlength="600" required placeholder="Например: 64 алмаза, 1 незеритовый меч..."></textarea></label>
+      <div class="two">
+        <label>Количество<input name="quantity" maxlength="40" placeholder="Например, 64 шт."></label>
+        <label>Версия / сервер<input name="server" maxlength="80" placeholder="Например, Java 1.21"></label>
+      </div>
+      <label>Дополнительная информация <span class="muted">(необязательно)</span><textarea name="note" maxlength="400" placeholder="Напиши пожелания или удобное время встречи"></textarea></label>
+      <button class="primary full" type="submit">Отправить заказ <span>→</span></button>
+      <p class="fine">Отправляя заявку, ты подтверждаешь, что указал правильный игровой ник.</p>
+    </form>
+    <div id="result" class="result" role="status"></div>
+  </section>
+  <section class="how">
+    <h2>Как это работает?</h2>
+    <div class="steps"><div><b>01</b><strong>Напиши ник</strong><span>Укажи свой Minecraft ник.</span></div><div><b>02</b><strong>Опиши товар</strong><span>Напиши предмет и количество.</span></div><div><b>03</b><strong>Жди ответа</strong><span>Владелец получит твою заявку.</span></div></div>
+  </section>
+</main>
+<footer>WB VAMP <span>•</span> Minecraft Market</footer>
+<script src="/app.js"></script>
+</body></html>
