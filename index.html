@@ -1,44 +1,45 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6d28a8">
-  <title>WB VAMP — Minecraft Market</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24113e"><meta name="description" content="WB VAMP — зимний Minecraft-маркет. Оставляй заявки на игровые товары.">
+<title>WB VAMP — зимний Minecraft Market</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="/"> <span class="logo">W</span><span>WB <b>VAMP</b><small>MINECRAFT MARKET</small></span></a>
-  <a class="admin-link" href="/admin.html">Админ-панель</a>
+ <a class="brand" href="/"><span class="logo">W</span><span>WB <b>VAMP</b><small>MINECRAFT WINTER MARKET</small></span></a>
+ <nav><a href="#catalog">Магазин</a><a href="#snowgame">Снежная игра</a><a href="#order">Заказать</a></nav>
+ <a class="admin-link" href="/admin.html">Админ-панель ↗</a>
 </header>
 <main>
-  <section class="hero">
-    <div class="eyebrow">✦ МАГАЗИН ДЛЯ MINECRAFT ✦</div>
-    <h1>Твой мир.<br><em>Твои заказы.</em></h1>
-    <p>Напиши, какие предметы тебе нужны в Minecraft, — и отправь заявку владельцу магазина.</p>
-    <a class="primary" href="#order">＋ Заказать товар</a>
-    <div class="pixel-orb orb1"></div><div class="pixel-orb orb2"></div>
-  </section>
-  <section class="order-wrap" id="order">
-    <div class="section-head"><div><span class="eyebrow">НОВАЯ ЗАЯВКА</span><h2>Что ищем?</h2></div><span class="tag">⛏ Minecraft</span></div>
-    <form id="orderForm">
-      <label>Твой ник в Minecraft<input name="nickname" maxlength="32" required placeholder="Например, Steve123"></label>
-      <label>Какой товар хочешь заказать?<textarea name="item" maxlength="600" required placeholder="Например: 64 алмаза, 1 незеритовый меч..."></textarea></label>
-      <div class="two">
-        <label>Количество<input name="quantity" maxlength="40" placeholder="Например, 64 шт."></label>
-        <label>Версия / сервер<input name="server" maxlength="80" placeholder="Например, Java 1.21"></label>
-      </div>
-      <label>Дополнительная информация <span class="muted">(необязательно)</span><textarea name="note" maxlength="400" placeholder="Напиши пожелания или удобное время встречи"></textarea></label>
-      <button class="primary full" type="submit">Отправить заказ <span>→</span></button>
-      <p class="fine">Отправляя заявку, ты подтверждаешь, что указал правильный игровой ник.</p>
-    </form>
-    <div id="result" class="result" role="status"></div>
-  </section>
-  <section class="how">
-    <h2>Как это работает?</h2>
-    <div class="steps"><div><b>01</b><strong>Напиши ник</strong><span>Укажи свой Minecraft ник.</span></div><div><b>02</b><strong>Опиши товар</strong><span>Напиши предмет и количество.</span></div><div><b>03</b><strong>Жди ответа</strong><span>Владелец получит твою заявку.</span></div></div>
-  </section>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">✦ ЗИМНИЙ СЕЗОН WB VAMP ✦</div>
+   <h1>Твой мир.<br><em>Твоя зимняя история.</em></h1>
+   <p>Заказывай предметы для Minecraft, собирай снежинки и заглядывай за новыми зимними предложениями.</p>
+   <div class="hero-actions"><a class="primary" href="#order">Заказать товар <span>→</span></a><a class="secondary" href="#snowgame">✧ Снежная игра</a></div>
+  </div><div class="winter-art" aria-hidden="true"><div class="moon"></div><div class="tree tree-a">▲</div><div class="tree tree-b">▲</div><div class="gift">🎁</div><div class="flake">❄</div></div>
+  <div class="hero-bottom"><span>❄ ЗИМА В КУБИКАХ</span><span>JAVA • BEDROCK</span><span>✦ WB VAMP ✦</span></div>
+ </section>
+ <section class="section" id="catalog"><div class="section-head"><div><span class="eyebrow">ЗИМНИЙ МАРКЕТ</span><h2>Что можно заказать?</h2></div><span class="tag">⛏ Minecraft</span></div>
+  <div class="tiles">
+   <article class="tile"><span class="tile-icon">⚔️</span><h3>Снаряжение</h3><p>Оружие, броня и полезные инструменты.</p></article>
+   <article class="tile"><span class="tile-icon">💎</span><h3>Ресурсы</h3><p>Руды, материалы и ценные предметы.</p></article>
+   <article class="tile"><span class="tile-icon">✨</span><h3>Твой запрос</h3><p>Не нашёл нужное? Напиши, что ищешь.</p></article>
+  </div>
+ </section>
+ <section class="game section" id="snowgame"><div><span class="eyebrow">ЗИМНЕЕ РАЗВЛЕЧЕНИЕ</span><h2>Снежная игра</h2><p>Поймай снежинки — просто нажимай на них, пока идёт раунд!</p><div class="scoreline">Счёт: <b id="score">0</b> <span>Время: <b id="time">20</b> сек.</span></div><button class="primary" id="startGame" type="button">Начать игру ❄</button><p class="game-note" id="gameNote" aria-live="polite">Это мини-игра для настроения. Игровые очки пока не являются промокодами.</p></div><div class="game-board" id="gameBoard" aria-label="Поле снежной игры"><span class="board-hint">Нажми «Начать игру»</span></div></section>
+ <section class="order-wrap" id="order"><div class="section-head"><div><span class="eyebrow">✦ ОФОРМЛЕНИЕ ЗАКАЗА ✦</span><h2>Что ищем?</h2></div><span class="tag">Новая заявка</span></div>
+  <form id="orderForm">
+   <label>Твой ник в Minecraft<input name="nickname" maxlength="32" required pattern="[A-Za-z0-9_]{1,32}" placeholder="Например, Steve123" autocomplete="nickname"></label>
+   <label>Какой товар хочешь заказать?<textarea name="item" maxlength="600" required placeholder="Например: 64 алмаза, незеритовый меч..."></textarea></label>
+   <div class="two"><label>Количество<input name="quantity" maxlength="40" placeholder="Например, 64 шт."></label><label>Версия / сервер<input name="server" maxlength="80" placeholder="Например, Java 1.21"></label></div>
+   <label>Дополнительная информация <span class="muted">(необязательно)</span><textarea name="note" maxlength="400" placeholder="Напиши пожелания к заказу"></textarea></label>
+   <button class="primary full" type="submit">Отправить заказ <span>→</span></button><p class="fine">Проверь ник перед отправкой. Заявка поступит владельцу магазина.</p>
+  </form><div id="result" class="result" role="status" aria-live="polite"></div>
+ </section>
+ <section class="how section"><span class="eyebrow">ВСЁ ПРОСТО</span><h2>Как это работает?</h2><div class="steps"><div><b>01</b><strong>Оставь заявку</strong><span>Укажи ник и нужный предмет.</span></div><div><b>02</b><strong>Дождись ответа</strong><span>Заявка появится у владельца.</span></div><div><b>03</b><strong>Получи заказ</strong><span>Согласуй детали и встречу в игре.</span></div></div></section>
 </main>
-<footer>WB VAMP <span>•</span> Minecraft Market</footer>
+<footer><b>WB VAMP</b><span>✦</span> Minecraft Winter Market <a href="/admin.html">Админ-панель</a></footer>
 <script src="/app.js"></script>
 </body></html>
