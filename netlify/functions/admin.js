@@ -1,5 +1,13 @@
+const crypto = require("crypto");
+
 exports.handler = async (event) => {
-  if(event.headers["x-admin-password"]!==process.env.ADMIN_PASSWORD) return reply(401,{error:"Неверный пароль."});
+  const expected = process.env.ADMIN_PASSWORD;
+  if (typeof expected !== "string" || expected.length === 0) {
+    console.error("ADMIN_PASSWORD is not configured");
+    return reply(500,{error:"Админ-панель не настроена."});
+  }
+  const provided = (event.headers || {})["x-admin-password"];
+  if (!isValidPassword(provided, expected)) return reply(401,{error:"Неверный пароль."});
   try{
     if(event.httpMethod==="GET"){
       const r=await fetch(`${process.env.SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`,{headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:`Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`}});
@@ -14,4 +22,11 @@ exports.handler = async (event) => {
     return reply(405,{error:"Method not allowed"});
   }catch(e){console.error(e);return reply(500,{error:"Ошибка сервера."})}
 };
+function isValidPassword(provided, expected){
+  if (typeof provided !== "string" || provided.length === 0) return false;
+  // Compare fixed-length hashes so the check takes the same time regardless of where the strings differ.
+  const a = crypto.createHash("sha256").update(provided).digest();
+  const b = crypto.createHash("sha256").update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
+}
 function reply(statusCode,body){return {statusCode,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}}
